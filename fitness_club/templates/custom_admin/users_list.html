@@ -1,0 +1,31 @@
+{% extends 'custom_admin/base_admin.html' %}
+{% block admin_content %}
+<div class="admin-header">
+  <h1 class="section-title" style="margin:0">Клиенты</h1>
+  <form method="get" style="display:flex;gap:8px">
+    <input type="text" name="q" value="{{ q }}" placeholder="Поиск..." class="form-input" style="width:200px">
+    <button type="submit" class="btn btn-accent btn-sm">Найти</button>
+  </form>
+</div>
+<table class="admin-table">
+  <thead>
+    <tr><th>Email</th><th>Имя</th><th>Staff</th><th>Дата регистрации</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.email }}</td>
+      <td>{{ u.get_full_name|default:"—" }}</td>
+      <td>{% if u.is_staff %}<span class="tag">Да</span>{% else %}<span class="tag">Нет</span>{% endif %}</td>
+      <td>{{ u.date_joined|date:"d.m.Y" }}</td>
+      <td class="admin-actions">
+        <a href="{% url 'custom_admin_user_edit' u.pk %}" class="btn btn-sm btn-outline">Изменить</a>
+        <a href="{% url 'custom_admin_user_delete' u.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="text-muted text-center">Клиентов не найдено</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

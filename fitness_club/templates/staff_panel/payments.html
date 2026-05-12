@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Платежи — IronPulse Staff{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <h1 class="section-title" style="margin-bottom:32px">Пла<span>тежи</span></h1>
+    <table class="table">
+      <thead>
+        <tr><th>Клиент</th><th>Сумма</th><th>Статус</th><th>Тариф</th><th>Дата</th></tr>
+      </thead>
+      <tbody>
+        {% for p in payments %}
+        <tr>
+          <td>{{ p.user.email }}</td>
+          <td>{{ p.amount|floatformat:0 }} ₽</td>
+          <td><span class="tag">{{ p.get_status_display }}</span></td>
+          <td>{{ p.subscription.tariff.name|default:"—" }}</td>
+          <td>{{ p.created_at|date:"d.m.Y H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-muted text-center">Платежи не найдены.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

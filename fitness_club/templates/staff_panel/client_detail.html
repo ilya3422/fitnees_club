@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}{{ client.email }} — IronPulse Staff{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <h1 class="section-title" style="margin-bottom:32px">Профиль <span>клиента</span></h1>
+
+    <div class="card" style="padding:24px;margin-bottom:32px">
+      <h2 style="font-size:1.1rem;margin-bottom:12px">{{ client.get_full_name|default:client.email }}</h2>
+      <p class="card-text">Email: {{ client.email }}</p>
+      <p class="card-text">Телефон: {{ client.phone|default:"—" }}</p>
+      <p class="card-text">Регистрация: {{ client.date_joined|date:"d.m.Y H:i" }}</p>
+    </div>
+
+    <h2 style="font-size:1.1rem;margin-bottom:16px">Абонементы</h2>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">
+      {% for sub in subscriptions %}
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>{{ sub.tariff.name }}</strong>
+          <p class="card-text" style="margin-bottom:0">{{ sub.start_date|date:"d.m.Y" }} — {{ sub.end_date|date:"d.m.Y" }}</p>
+        </div>
+        <span class="tag">{% if sub.is_active %}Активен{% else %}Неактивен{% endif %}</span>
+      </div>
+      {% empty %}
+      <p class="text-muted">Нет абонементов.</p>
+      {% endfor %}
+    </div>
+
+    <h2 style="font-size:1.1rem;margin-bottom:16px">Записи</h2>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">
+      {% for b in bookings %}
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>{{ b.session.title|default:b.session.template.title }}</strong>
+          <p class="card-text" style="margin-bottom:0">{{ b.session.date|date:"d.m.Y" }} {{ b.session.start_at|time:"H:i" }}</p>
+        </div>
+        <span class="tag">{{ b.get_status_display }}</span>
+      </div>
+      {% empty %}
+      <p class="text-muted">Нет записей.</p>
+      {% endfor %}
+    </div>
+
+    <h2 style="font-size:1.1rem;margin-bottom:16px">Посещения</h2>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      {% for a in attendances %}
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>{{ a.session.title|default:a.session.template.title }}</strong>
+          <p class="card-text" style="margin-bottom:0">{{ a.checked_in_at|date:"d.m.Y H:i" }}</p>
+        </div>
+        <span class="tag">{{ a.xp_earned }} XP</span>
+      </div>
+      {% empty %}
+      <p class="text-muted">Нет посещений.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

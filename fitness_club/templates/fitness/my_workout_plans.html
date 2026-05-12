@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Мои планы — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <h1 class="section-title" style="margin-bottom:32px">Мои планы <span>тренировок</span></h1>
+    {% if plans %}
+    <div style="display:flex;flex-direction:column;gap:16px">
+      {% for user_plan in plans %}
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px">
+          <div>
+            <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:6px">{{ user_plan.plan.name }}</h3>
+            <p class="card-text">{{ user_plan.plan.description|default:"" }}</p>
+            <p class="card-text" style="margin:0">Старт: {{ user_plan.start_date|date:"d.m.Y" }}{% if user_plan.assigned_by %} · Назначил: {{ user_plan.assigned_by.get_full_name|default:user_plan.assigned_by.email }}{% endif %}</p>
+          </div>
+          <span class="tag">{{ user_plan.get_status_display }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          {% for day in user_plan.plan.days.all %}
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:12px">
+            <div>
+              <strong>День {{ day.day_number }}{% if day.name %}: {{ day.name }}{% endif %}</strong>
+              <p class="card-text" style="margin:4px 0 0">{{ day.exercises.count }} упражнений</p>
+            </div>
+            <form method="post" action="{% url 'complete_plan_day' user_plan.id day.id %}">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-outline" type="submit">Выполнено</button>
+            </form>
+          </div>
+          {% empty %}
+          <p class="text-muted">В плане пока нет дней.</p>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted">Персональные планы пока не назначены.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

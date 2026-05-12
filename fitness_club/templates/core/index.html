@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}IronPulse — Премиум фитнес-клуб{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Твой путь к <span class="accent">совершенству</span></h1>
+      <p>Премиум фитнес-клуб с профессиональными тренерами, современным оборудованием и уникальной атмосферой. Запишись на первую тренировку прямо сейчас.</p>
+      <div class="hero-actions">
+        <a href="{% url 'schedule' %}" class="btn btn-lg btn-accent">Записаться</a>
+        <a href="{% url 'tariffs' %}" class="btn btn-lg btn-outline">Тарифы</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Ближайшие <span>занятия</span></h2>
+      <a href="{% url 'schedule' %}" class="btn btn-sm btn-outline">Все занятия</a>
+    </div>
+    {% if sessions %}
+    <div class="grid grid-3">
+      {% for session in sessions %}
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <span class="tag">{{ session.date|date:"d.m" }}</span>
+          <span style="color:var(--text-muted);font-size:.85rem">{{ session.start_at|time:"H:i" }}</span>
+        </div>
+        <div class="card-title">{{ session.title }}</div>
+        {% if session.trainer %}<p class="card-text mb-1">{{ session.trainer.full_name }}</p>{% endif %}
+        <p class="card-text">{{ session.available_spots }} мест свободно</p>
+        <a href="{% url 'book_session' session.id %}" class="btn btn-sm btn-accent w-full mt-2" style="margin-top:16px">Записаться</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted text-center">Занятия пока не запланированы.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Наши <span>тренеры</span></h2>
+      <a href="{% url 'trainers' %}" class="btn btn-sm btn-outline">Все тренеры</a>
+    </div>
+    {% if featured_trainers %}
+    <div class="grid grid-4">
+      {% for trainer in featured_trainers %}
+      <div class="card">
+        {% if trainer.photo %}<div class="card-image"><img src="{{ trainer.photo.url }}" alt="{{ trainer.full_name }}"></div>{% endif %}
+        <div class="card-title">{{ trainer.full_name }}</div>
+        <p class="card-text">{{ trainer.specialization }}</p>
+        <p class="card-text" style="font-size:.8rem">{{ trainer.experience_years }} лет опыта</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted text-center">Тренеры скоро появятся.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container text-center" style="max-width:600px">
+    <h2 class="section-title">Готов начать?</h2>
+    <p class="section-subtitle" style="margin-bottom:32px">Выбери подходящий тариф и начни тренировки уже сегодня.</p>
+    <a href="{% url 'tariffs' %}" class="btn btn-lg btn-accent">Смотреть тарифы</a>
+  </div>
+</section>
+
+{% endblock %}

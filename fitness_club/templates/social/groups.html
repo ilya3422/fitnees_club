@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Группы — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:720px">
+    <div class="admin-header" style="margin-bottom:32px">
+      <h1 class="section-title" style="margin:0">Группы <span>интересов</span></h1>
+      <a href="{% url 'social:feed' %}" class="btn btn-accent btn-sm">← Лента</a>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      {% for group in groups %}
+      <div class="card" style="padding:24px">
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:8px">{{ group.name }}</h3>
+        <p class="card-text" style="margin-bottom:16px">{{ group.description|default:""|truncatewords:20 }}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:.85rem;color:var(--text-muted)">{{ group.members.count }} участников</span>
+          <a href="{% url 'social:group_detail' group.pk %}" class="btn btn-accent btn-sm">Войти</a>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-muted text-center" style="grid-column:1/-1">Групп пока нет</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

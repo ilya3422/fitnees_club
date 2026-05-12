@@ -1,0 +1,57 @@
+{% extends 'custom_admin/base_admin.html' %}
+{% block admin_content %}
+<div class="admin-header">
+  <h1 class="section-title" style="margin:0">Админ <span>панель</span></h1>
+  <span style="color:var(--text-muted);font-size:.85rem">{{ today|date:"d.m.Y" }}</span>
+</div>
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-value">{{ kpi.users }}</div>
+    <div class="kpi-label">Пользователей</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value">{{ kpi.trainers }}</div>
+    <div class="kpi-label">Тренеров</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value">{{ kpi.active_subs }}</div>
+    <div class="kpi-label">Активных абонементов</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value">{{ kpi.today_bookings }}</div>
+    <div class="kpi-label">Записей сегодня</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value">{{ kpi.month_revenue|floatformat:0 }} ₽</div>
+    <div class="kpi-label">Выручка за месяц</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value">{{ kpi.pending_contacts }}</div>
+    <div class="kpi-label">Необработанных заявок</div>
+  </div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+  <div class="card" style="padding:24px">
+    <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:16px">Последние записи</h3>
+    {% for b in recent_bookings %}
+    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:.85rem">{{ b.user.email }}</span>
+      <span style="color:var(--text-muted);font-size:.85rem">{{ b.session.date|date:"d.m" }} {{ b.session.start_at|time:"H:i" }}</span>
+    </div>
+    {% empty %}
+    <p class="text-muted">Нет записей</p>
+    {% endfor %}
+  </div>
+  <div class="card" style="padding:24px">
+    <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:16px">Последние платежи</h3>
+    {% for p in recent_payments %}
+    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:.85rem">{{ p.user.email }}</span>
+      <span style="color:var(--accent);font-weight:700;font-size:.85rem">{{ p.amount|floatformat:0 }} ₽</span>
+    </div>
+    {% empty %}
+    <p class="text-muted">Нет платежей</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

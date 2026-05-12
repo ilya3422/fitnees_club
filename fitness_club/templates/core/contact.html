@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Контакты — IronPulse{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:600px">
+    <h1 class="section-title" style="margin-bottom:40px">Свяжитесь с <span>нами</span></h1>
+    <form method="post" class="card" style="padding:32px">
+      {% csrf_token %}
+      <div class="form-group">
+        <label class="form-label">Имя</label>
+        <input type="text" name="name" class="form-input" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-input" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Телефон</label>
+        <input type="tel" name="phone" class="form-input">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Сообщение</label>
+        <textarea name="message" class="form-textarea" rows="5" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-accent w-full">Отправить</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

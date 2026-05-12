@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ exercise.name }} — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:720px">
+    <a href="{% url 'exercises' %}" style="color:var(--text-muted);font-size:.85rem;margin-bottom:16px;display:inline-block">← Библиотека упражнений</a>
+    <h1 class="section-title" style="margin-bottom:24px">{{ exercise.name }}</h1>
+    <div class="card" style="padding:32px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px">
+        {% for mg in exercise.muscle_groups.all %}
+        <span class="tag">{{ mg.name }}</span>
+        {% endfor %}
+        <span class="tag">{{ exercise.get_difficulty_display }}</span>
+        {% if exercise.equipment %}<span class="tag">{{ exercise.equipment }}</span>{% endif %}
+      </div>
+      {% if exercise.description %}
+      <p class="card-text" style="margin-bottom:16px">{{ exercise.description }}</p>
+      {% endif %}
+      {% if exercise.instructions %}
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:12px">Инструкция</h3>
+      <p class="card-text" style="white-space:pre-line">{{ exercise.instructions }}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

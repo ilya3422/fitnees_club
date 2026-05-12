@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Видео — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:1200px">
+    <h1 class="section-title" style="margin-bottom:32px">Видео <span>тренировки</span></h1>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px">
+      {% for video in videos %}
+      <div class="card" style="padding:24px">
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:8px">{{ video.title }}</h3>
+        <p class="card-text" style="margin-bottom:12px">{{ video.description|default:""|truncatewords:30 }}</p>
+        {% if video.youtube_url %}
+        <a href="{{ video.youtube_url }}" target="_blank" class="btn btn-sm btn-accent">Смотреть</a>
+        {% endif %}
+      </div>
+      {% empty %}
+      <p class="text-muted text-center" style="grid-column:1/-1">Видео пока нет</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

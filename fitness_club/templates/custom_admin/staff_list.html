@@ -1,0 +1,27 @@
+{% extends 'custom_admin/base_admin.html' %}
+{% block admin_content %}
+<div class="admin-header">
+  <h1 class="section-title" style="margin:0">Персонал</h1>
+</div>
+<table class="admin-table">
+  <thead>
+    <tr><th>ФИО</th><th>Email</th><th>Должность</th><th>Дата регистрации</th><th>Последний вход</th></tr>
+  </thead>
+  <tbody>
+    {% for s in staff_users %}
+    <tr>
+      <td>{{ s.get_full_name|default:s.email }}</td>
+      <td>{{ s.email }}</td>
+      <td>
+        {% if s.is_superuser %}<span class="tag" style="background:#ef4444">Супер-админ</span>{% endif %}
+        <span class="tag">Staff</span>
+      </td>
+      <td>{{ s.date_joined|date:"d.m.Y" }}</td>
+      <td>{{ s.last_login|date:"d.m.Y H:i"|default:"—" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="text-muted text-center">Нет staff-пользователей</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

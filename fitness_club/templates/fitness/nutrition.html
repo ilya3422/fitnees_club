@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Питание — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <div class="section-header">
+      <h1 class="section-title">Дневник <span>питания</span></h1>
+      <a href="{% url 'add_food_log' %}" class="btn btn-accent">+ Добавить</a>
+    </div>
+
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Планы от тренера</h2>
+    {% if meal_plans %}
+    <div class="grid grid-2" style="margin-bottom:40px">
+      {% for plan in meal_plans %}
+      <div class="card">
+        <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:8px">{{ plan.title }}</h3>
+        <p class="card-text">{{ plan.description|default:"" }}</p>
+        <p class="card-text">{{ plan.start_date|date:"d.m.Y" }}{% if plan.end_date %} — {{ plan.end_date|date:"d.m.Y" }}{% endif %}</p>
+        {% for day in plan.days.all %}
+        <div style="padding:12px;border:1px solid var(--border);border-radius:12px;margin-top:10px">
+          <strong>День {{ day.day_number }}</strong>
+          <p class="card-text" style="margin:6px 0 0">Завтрак: {{ day.breakfast|default:"—" }}</p>
+          <p class="card-text" style="margin:0">Обед: {{ day.lunch|default:"—" }}</p>
+          <p class="card-text" style="margin:0">Ужин: {{ day.dinner|default:"—" }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted" style="margin-bottom:40px">Активных планов питания пока нет.</p>
+    {% endif %}
+
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Мои записи</h2>
+    {% if logs %}
+    <div style="display:flex;flex-direction:column;gap:12px">
+      {% for log in logs %}
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <strong>{{ log.title }}</strong>
+          <p class="card-text" style="margin-bottom:0">{{ log.get_meal_type_display }} · Б: {{ log.protein_g }} г · Ж: {{ log.fat_g }} г · У: {{ log.carbs_g }} г</p>
+        </div>
+        <span class="tag">{{ log.calories }} ккал</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted">Записей питания пока нет.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

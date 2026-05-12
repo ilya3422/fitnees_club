@@ -1,0 +1,31 @@
+{% extends 'custom_admin/base_admin.html' %}
+{% block admin_content %}
+<div class="admin-header">
+  <h1 class="section-title" style="margin:0">Склад</h1>
+</div>
+{% if low_stock %}
+<div class="card" style="padding:16px;margin-bottom:24px;border-left:4px solid #ef4444">
+  <h3 style="color:#ef4444;font-size:1rem;margin-bottom:8px">⚠️ Низкий запас</h3>
+  <p style="font-size:.85rem;color:var(--text-muted);margin:0">{{ low_stock|length }} позиций ниже минимального уровня</p>
+</div>
+{% endif %}
+<table class="admin-table">
+  <thead>
+    <tr><th>Название</th><th>Кол-во</th><th>Мин. запас</th><th>Ед.</th><th>Цена</th><th>Статус</th></tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr class="{% if item.is_low_stock %}low-stock{% endif %}">
+      <td>{{ item.name }}</td>
+      <td>{{ item.quantity }}</td>
+      <td>{{ item.min_quantity }}</td>
+      <td>{{ item.unit }}</td>
+      <td>{{ item.price }} ₽</td>
+      <td>{% if item.is_active %}<span class="tag">Активен</span>{% else %}<span class="tag">Неактивен</span>{% endif %}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6" class="text-muted text-center">Нет товаров на складе</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

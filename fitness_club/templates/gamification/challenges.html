@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Челленджи — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:800px">
+    <div class="admin-header" style="margin-bottom:32px">
+      <h1 class="section-title" style="margin:0">Челленджи</h1>
+      <a href="{% url 'gamification:leaderboard' %}" class="btn btn-accent btn-sm">Leaderboard</a>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      {% for ch in active_challenges %}
+      <div class="card" style="padding:24px">
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:8px">{{ ch.title }}</h3>
+        <p class="card-text" style="margin-bottom:12px">{{ ch.description|default:""|truncatewords:20 }}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <span class="tag">{{ ch.get_goal_type_display }}</span>
+          <span style="font-size:.85rem;color:var(--text-muted)">{{ ch.goal_value }}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:.85rem;color:var(--text-muted)">{{ ch.participants.count }} участников</span>
+          <form method="post" action="{% url 'gamification:challenge_join' ch.pk %}" style="display:inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-accent btn-sm">Участвовать</button>
+          </form>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-muted text-center" style="grid-column:1/-1">Нет активных челленджей</p>
+      {% endfor %}
+    </div>
+    {% if my_participations %}
+    <h2 style="font-size:1.1rem;font-weight:700;margin-top:40px;margin-bottom:16px">Мои челленджи</h2>
+    <div class="card" style="padding:24px">
+      {% for p in my_participations %}
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)">
+        <div>
+          <strong>{{ p.challenge.title }}</strong>
+          <p class="card-text" style="margin:4px 0 0;font-size:.85rem">{{ p.progress }} / {{ p.challenge.goal_value }} {{ p.challenge.get_goal_type_display }}</p>
+        </div>
+        {% if p.completed %}
+        <span class="tag" style="background:var(--accent);color:#0a0a0a">Завершён</span>
+        {% else %}
+        <span class="tag">{{ p.progress }} / {{ p.challenge.goal_value }}</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

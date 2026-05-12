@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Абонементы — IronPulse Staff{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <h1 class="section-title" style="margin-bottom:32px">Абоне<span>менты</span></h1>
+    <table class="table">
+      <thead>
+        <tr><th>Клиент</th><th>Тариф</th><th>Начало</th><th>Окончание</th><th>Занятия</th><th>Статус</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for sub in subscriptions %}
+        <tr>
+          <td>{{ sub.user.email }}</td>
+          <td>{{ sub.tariff.name }}</td>
+          <td>{{ sub.start_date|date:"d.m.Y" }}</td>
+          <td>{{ sub.end_date|date:"d.m.Y" }}</td>
+          <td>{{ sub.sessions_used }} / {{ sub.sessions_total }}</td>
+          <td>{% if sub.is_active %}<span class="tag tag-success">Активен</span>{% else %}<span class="tag tag-danger">Неактивен</span>{% endif %}</td>
+          <td><a href="{% url 'staff_freeze_subscription' sub.id %}" class="btn btn-sm btn-outline">Заморозить</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-muted text-center">Абонементы не найдены.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

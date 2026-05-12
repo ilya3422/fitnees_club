@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ competition.name }} — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:720px">
+    <a href="{% url 'gamification:competitions' %}" style="color:var(--text-muted);font-size:.85rem;margin-bottom:16px;display:inline-block">← Соревнования</a>
+    <h1 class="section-title" style="margin-bottom:8px">{{ competition.name }}</h1>
+    <p class="card-text" style="margin-bottom:8px">{{ competition.description|default:"" }}</p>
+    <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:24px">{{ competition.start_at|date:"d.m.Y H:i" }} — {{ competition.end_at|date:"d.m.Y H:i" }}</p>
+    {% if competition.rules %}
+    <div class="card" style="padding:24px;margin-bottom:24px">
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:12px">Правила</h3>
+      <p class="card-text">{{ competition.rules|linebreaks }}</p>
+    </div>
+    {% endif %}
+    <div class="card" style="padding:24px">
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:16px">Результаты</h3>
+      {% for r in results %}
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="font-weight:800;color:var(--accent)">#{{ r.rank|default:forloop.counter }}</span>
+          <span>{{ r.user.get_full_name|default:r.user.email }}</span>
+        </div>
+        <span style="font-weight:800">{{ r.score }}</span>
+      </div>
+      {% empty %}
+      <p class="text-muted text-center">Результатов пока нет</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

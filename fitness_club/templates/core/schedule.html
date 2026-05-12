@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Расписание — IronPulse{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h1 class="section-title">Расписание <span>занятий</span></h1>
+    </div>
+    {% if sessions %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Дата</th>
+          <th>Время</th>
+          <th>Занятие</th>
+          <th>Тренер</th>
+          <th>Места</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in sessions %}
+        <tr>
+          <td>{{ s.date|date:"d.m" }}</td>
+          <td>{{ s.start_at|time:"H:i" }}</td>
+          <td><strong>{{ s.title }}</strong></td>
+          <td>{{ s.trainer.full_name|default:"—" }}</td>
+          <td>{% if s.available_spots > 0 %}{{ s.available_spots }} свободно{% else %}Нет мест{% endif %}</td>
+          <td>
+            {% if user.is_authenticated and s.available_spots > 0 %}
+              <a href="{% url 'book_session' s.id %}" class="btn btn-sm btn-accent">Записаться</a>
+            {% elif not user.is_authenticated %}
+              <a href="{% url 'login' %}" class="btn btn-sm btn-outline">Войти</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted text-center">Занятия пока не запланированы.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

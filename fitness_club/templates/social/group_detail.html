@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ group.name }} — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:720px">
+    <a href="{% url 'social:groups' %}" style="color:var(--text-muted);font-size:.85rem;margin-bottom:16px;display:inline-block">← Группы</a>
+    <h1 class="section-title" style="margin-bottom:8px">{{ group.name }}</h1>
+    <p class="card-text" style="margin-bottom:24px">{{ group.description|default:"" }}</p>
+    <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:24px">{{ group.members.count }} участников</p>
+    {% for post in group.posts.all %}
+    <div class="card" style="padding:24px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700">{{ post.author.first_name|default:post.author.email|slice:":1"|upper }}</div>
+        <div>
+          <strong style="font-size:.95rem">{{ post.author.get_full_name|default:post.author.email }}</strong>
+          <p style="color:var(--text-muted);font-size:.8rem;margin:0">{{ post.created_at|timesince }} назад</p>
+        </div>
+      </div>
+      <p>{{ post.content|linebreaks }}</p>
+    </div>
+    {% empty %}
+    <p class="text-muted text-center">Пока нет постов</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Покупка тарифа — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:600px">
+    <a href="{% url 'tariffs' %}" style="color:var(--text-muted);font-size:.85rem;margin-bottom:16px;display:inline-block">← Назад к тарифам</a>
+    <h1 class="section-title" style="margin-bottom:24px">{{ tariff.name }}</h1>
+    <p style="color:var(--text-secondary);margin-bottom:32px;line-height:1.6">{{ tariff.description|default:"" }}</p>
+    <div class="card" style="margin-bottom:24px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <span style="color:var(--text-muted)">Стоимость</span>
+        <span style="font-size:1.5rem;font-weight:800;color:var(--accent)">{{ tariff.yookassa_price|floatformat:0 }} ₽</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <span style="color:var(--text-muted)">Длительность</span>
+        <span>{{ tariff.duration_months }} мес.</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <span style="color:var(--text-muted)">Занятия</span>
+        <span>{% if tariff.sessions_per_month > 0 %}{{ tariff.sessions_per_month }}/мес.{% else %}Безлимит{% endif %}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="color:var(--text-muted)">Заморозка</span>
+        <span>{% if tariff.freeze_days_allowed > 0 %}{{ tariff.freeze_days_allowed }} дн.{% else %}Нет{% endif %}</span>
+      </div>
+    </div>
+    <form method="post" style="margin-bottom:16px">
+      {% csrf_token %}
+      <div class="card" style="padding:20px;margin-bottom:16px">
+        <label style="display:block;color:var(--text-muted);font-size:.85rem;margin-bottom:8px">Промокод</label>
+        <div style="display:flex;gap:10px">
+          <input name="promo_code" value="{{ promo.code|default:'' }}" class="form-input" placeholder="Например START10">
+          <button type="submit" class="btn btn-outline">Применить</button>
+        </div>
+        {% if promo %}
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+          <span style="color:var(--text-muted)">Скидка</span>
+          <span style="font-weight:700;color:var(--accent)">−{{ discount|floatformat:0 }} ₽</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <span style="color:var(--text-muted)">Итого</span>
+          <span style="font-size:1.3rem;font-weight:800;color:var(--accent)">{{ final_price|floatformat:0 }} ₽</span>
+        </div>
+        {% endif %}
+      </div>
+    </form>
+    <form method="post" action="{% url 'init_payment' tariff.id %}">
+      {% csrf_token %}
+      {% if promo %}<input type="hidden" name="promo_code" value="{{ promo.code }}">{% endif %}
+      <button type="submit" class="btn btn-lg btn-accent w-full">Оплатить через ЮKassa</button>
+    </form>
+    <p style="color:var(--text-muted);font-size:.8rem;text-align:center;margin-top:16px">Тестовый режим ЮKassa. Платёж не спишет реальные деньги.</p>
+  </div>
+</section>
+{% endblock %}

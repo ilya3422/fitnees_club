@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Новости — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:800px">
+    <h1 class="section-title" style="margin-bottom:32px">Новости <span>клуба</span></h1>
+    <div style="display:flex;flex-direction:column;gap:24px">
+      {% for post in posts %}
+      <div class="card" style="padding:32px">
+        {% if post.image %}
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" style="width:100%;border-radius:12px;margin-bottom:16px">
+        {% endif %}
+        <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:12px">{{ post.title }}</h2>
+        <p class="card-text" style="margin-bottom:16px">{{ post.content|truncatewords:40 }}</p>
+        <a href="{% url 'content:news_detail' post.slug %}" class="btn btn-sm btn-accent">Читать далее</a>
+      </div>
+      {% empty %}
+      <p class="text-muted text-center">Новостей пока нет</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

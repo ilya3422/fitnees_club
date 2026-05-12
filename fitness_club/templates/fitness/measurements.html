@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Мои замеры — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <div class="section-header">
+      <h1 class="section-title">Мои <span>замеры</span></h1>
+      <a href="{% url 'add_measurement' %}" class="btn btn-accent">+ Добавить</a>
+    </div>
+    {% if latest %}
+    <div class="grid grid-3" style="margin-bottom:32px">
+      <div class="card text-center">
+        <div class="card-title">Вес</div>
+        <p style="font-size:1.75rem;font-weight:800;color:var(--accent)">{{ latest.weight_kg|default:"—" }} <span style="font-size:1rem;color:var(--text-muted)">кг</span></p>
+      </div>
+      <div class="card text-center">
+        <div class="card-title">Рост</div>
+        <p style="font-size:1.75rem;font-weight:800;color:var(--accent)">{{ latest.height_cm|default:"—" }} <span style="font-size:1rem;color:var(--text-muted)">см</span></p>
+      </div>
+      <div class="card text-center">
+        <div class="card-title">Жир</div>
+        <p style="font-size:1.75rem;font-weight:800;color:var(--accent)">{{ latest.body_fat_percent|default:"—" }} <span style="font-size:1rem;color:var(--text-muted)">%</span></p>
+      </div>
+    </div>
+    {% endif %}
+    {% if metrics %}
+    <div style="display:flex;flex-direction:column;gap:12px">
+      {% for m in metrics %}
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <span class="tag">{{ m.measured_at|date:"d.m.Y" }}</span>
+        <div style="display:flex;gap:24px">
+          {% if m.weight_kg %}<span>{{ m.weight_kg }} кг</span>{% endif %}
+          {% if m.chest_cm %}<span>Грудь {{ m.chest_cm }} см</span>{% endif %}
+          {% if m.waist_cm %}<span>Талия {{ m.waist_cm }} см</span>{% endif %}
+          {% if m.hips_cm %}<span>Бёдра {{ m.hips_cm }} см</span>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted">Нет замеров.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

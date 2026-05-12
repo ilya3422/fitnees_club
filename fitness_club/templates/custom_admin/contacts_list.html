@@ -1,0 +1,25 @@
+{% extends 'custom_admin/base_admin.html' %}
+{% block admin_content %}
+<div class="admin-header">
+  <h1 class="section-title" style="margin:0">Заявки</h1>
+</div>
+<table class="admin-table">
+  <thead><tr><th>Имя</th><th>Email</th><th>Сообщение</th><th>Статус</th><th>Дата</th><th></th></tr></thead>
+  <tbody>
+    {% for c in contacts %}
+    <tr>
+      <td>{{ c.name|default:"—" }}</td>
+      <td>{{ c.email|default:"—" }}</td>
+      <td>{{ c.message|truncatechars:60 }}</td>
+      <td>{% if c.is_processed %}Обработана{% else %}<span class="tag">Новая</span>{% endif %}</td>
+      <td>{{ c.created_at|date:"d.m.Y H:i" }}</td>
+      <td class="admin-actions">
+        {% if not c.is_processed %}
+        <a href="{% url 'custom_admin_contact_process' c.pk %}" class="btn btn-sm btn-accent">Обработать</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}<tr><td colspan="6" class="text-muted text-center">Нет заявок</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

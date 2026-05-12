@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Тренеры — IronPulse{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h1 class="section-title">Наши <span>тренеры</span></h1>
+      <p class="section-subtitle">Профессионалы, которые помогут достичь ваших целей</p>
+    </div>
+    {% if trainers %}
+    <div class="grid grid-4">
+      {% for t in trainers %}
+      <a href="{% url 'trainer_detail' t.slug %}" class="card" style="text-decoration:none;color:inherit">
+        {% if t.photo %}<div class="card-image"><img src="{{ t.photo.url }}" alt="{{ t.full_name }}"></div>{% endif %}
+        <div class="card-title">{{ t.full_name }}</div>
+        <p class="card-text">{{ t.specialization }}</p>
+        <p class="card-text" style="font-size:.8rem">{{ t.experience_years }} лет опыта</p>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted text-center">Тренеры скоро появятся.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

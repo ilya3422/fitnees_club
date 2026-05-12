@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}{{ trainer.full_name }} — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:start">
+      {% if trainer.photo %}
+      <div style="border-radius:var(--radius-lg);overflow:hidden">
+        <img src="{{ trainer.photo.url }}" alt="{{ trainer.full_name }}" style="width:100%;height:auto;display:block">
+      </div>
+      {% endif %}
+      <div>
+        <h1 class="section-title" style="margin-bottom:8px">{{ trainer.full_name }}</h1>
+        <p style="color:var(--accent);font-weight:600;margin-bottom:16px">{{ trainer.specialization }}</p>
+        <div style="display:flex;gap:24px;margin-bottom:24px;font-size:.9rem;color:var(--text-secondary)">
+          {% if trainer.experience_years %}<span>{{ trainer.experience_years }} лет опыта</span>{% endif %}
+          {% if trainer.email %}<span>{{ trainer.email }}</span>{% endif %}
+          {% if trainer.phone %}<span>{{ trainer.phone }}</span>{% endif %}
+        </div>
+        <div style="color:var(--text-secondary);line-height:1.7;margin-bottom:24px">{{ trainer.bio|linebreaksbr }}</div>
+        {% if trainer.certifications %}
+        <div style="margin-bottom:24px">
+          <h3 style="font-size:1rem;margin-bottom:8px">Сертификаты</h3>
+          <p style="color:var(--text-secondary);font-size:.9rem">{{ trainer.certifications }}</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if reviews %}
+    <div style="margin-top:60px">
+      <h2 class="section-title" style="margin-bottom:24px">Отзывы</h2>
+      <div class="grid grid-2">
+        {% for review in reviews %}
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <span style="font-weight:600;font-size:.9rem">{{ review.user.get_full_name|default:review.user.email }}</span>
+            <span class="tag">{{ review.rating }} ★</span>
+          </div>
+          <p style="color:var(--text-secondary);font-size:.9rem">{{ review.text }}</p>
+          {% if review.admin_reply %}
+          <div style="margin-top:12px;padding:12px;background:var(--bg-hover);border-radius:var(--radius-sm);font-size:.85rem;color:var(--text-secondary)">
+            <strong>Ответ клуба:</strong> {{ review.admin_reply }}
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

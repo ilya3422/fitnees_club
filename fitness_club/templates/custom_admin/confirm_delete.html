@@ -1,0 +1,14 @@
+{% extends 'custom_admin/base_admin.html' %}
+{% block admin_content %}
+<div class="card" style="max-width:480px;margin:40px auto;padding:32px;text-align:center">
+  <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:16px">Подтвердите удаление</h2>
+  <p class="card-text" style="margin-bottom:24px">Вы уверены, что хотите удалить {{ name }}?</p>
+  <form method="post">
+    {% csrf_token %}
+    <div style="display:flex;gap:12px;justify-content:center">
+      <a href="{% url cancel_url %}" class="btn btn-outline">Отмена</a>
+      <button type="submit" class="btn btn-danger">Удалить</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

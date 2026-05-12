@@ -1,0 +1,33 @@
+{% extends 'custom_admin/base_admin.html' %}
+{% block admin_content %}
+<h1 class="section-title" style="font-size:1.25rem;margin-bottom:24px">{% if obj %}Редактировать{% else %}Новый{% endif %} пользователь</h1>
+<div class="card" style="max-width:640px;padding:32px">
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" name="email" class="form-input" value="{{ obj.email|default:'' }}" {% if obj %}readonly{% endif %} required>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Имя</label>
+      <input type="text" name="first_name" class="form-input" value="{{ obj.first_name|default:'' }}">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Фамилия</label>
+      <input type="text" name="last_name" class="form-input" value="{{ obj.last_name|default:'' }}">
+    </div>
+    <div style="display:flex;gap:24px;margin-bottom:24px">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+        <input type="checkbox" name="is_active" {% if obj.is_active %}checked{% endif %}> Активен
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+        <input type="checkbox" name="is_staff" {% if obj.is_staff %}checked{% endif %}> Staff
+      </label>
+    </div>
+    <div style="display:flex;gap:12px">
+      <a href="{% url 'custom_admin_users' %}" class="btn btn-outline">Отмена</a>
+      <button type="submit" class="btn btn-accent">Сохранить</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Соревнования — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:800px">
+    <h1 class="section-title" style="margin-bottom:32px">Соревнования</h1>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      {% for c in competitions %}
+      <div class="card" style="padding:24px">
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:8px">{{ c.name }}</h3>
+        <p class="card-text" style="margin-bottom:12px">{{ c.description|default:""|truncatewords:20 }}</p>
+        <div style="font-size:.85rem;color:var(--text-muted);margin-bottom:12px">
+          {{ c.start_at|date:"d.m.Y H:i" }} — {{ c.end_at|date:"d.m.Y H:i" }}
+        </div>
+        <a href="{% url 'gamification:competition_detail' c.pk %}" class="btn btn-accent btn-sm">Подробнее</a>
+      </div>
+      {% empty %}
+      <p class="text-muted text-center" style="grid-column:1/-1">Нет активных соревнований</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

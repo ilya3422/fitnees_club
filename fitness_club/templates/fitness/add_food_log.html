@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Добавить питание — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container" style="max-width:720px">
+    <h1 class="section-title" style="margin-bottom:32px">Добавить <span>приём пищи</span></h1>
+    <form method="post" class="card" style="display:flex;flex-direction:column;gap:14px">
+      {% csrf_token %}
+      <select name="meal_type" class="form-control">
+        <option value="breakfast">Завтрак</option>
+        <option value="lunch">Обед</option>
+        <option value="dinner">Ужин</option>
+        <option value="snack">Перекус</option>
+      </select>
+      <input name="title" class="form-control" placeholder="Название" required>
+      <input name="calories" class="form-control" type="number" min="0" placeholder="Калории">
+      <input name="protein_g" class="form-control" type="number" min="0" step="0.1" placeholder="Белки, г">
+      <input name="fat_g" class="form-control" type="number" min="0" step="0.1" placeholder="Жиры, г">
+      <input name="carbs_g" class="form-control" type="number" min="0" step="0.1" placeholder="Углеводы, г">
+      <button class="btn btn-accent" type="submit">Сохранить</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

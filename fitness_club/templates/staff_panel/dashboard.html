@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Staff Dashboard — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <h1 class="section-title" style="margin-bottom:32px">Staff <span>Dashboard</span></h1>
+
+    <div class="grid grid-4" style="margin-bottom:40px">
+      <div class="card text-center">
+        <div style="font-size:2rem;font-weight:800;color:var(--accent)">{{ new_clients_week }}</div>
+        <p class="card-text">Новых клиентов (нед.)</p>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:2rem;font-weight:800;color:var(--accent)">{{ bookings_today }}</div>
+        <p class="card-text">Записей сегодня</p>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:2rem;font-weight:800;color:var(--accent)">{{ attendances_today }}</div>
+        <p class="card-text">Посещений сегодня</p>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:2rem;font-weight:800;color:var(--accent)">{{ revenue_month|floatformat:0 }}</div>
+        <p class="card-text">Выручка (мес.), ₽</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <h2 style="font-size:1.1rem">Ближайшие занятия</h2>
+          <a href="{% url 'staff_schedule' %}" class="btn btn-sm btn-outline">Все</a>
+        </div>
+        {% if upcoming_sessions %}
+        <div style="display:flex;flex-direction:column;gap:12px">
+          {% for s in upcoming_sessions %}
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)">
+            <div>
+              <strong>{{ s.title|default:s.template.title }}</strong>
+              <p style="color:var(--text-muted);font-size:.85rem;margin:0">{{ s.date|date:"d.m" }} {{ s.start_at|time:"H:i" }} · {{ s.trainer.full_name|default:"—" }}</p>
+            </div>
+            <span class="tag">{{ s.available_spots }} мест</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted">Нет запланированных занятий.</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <h2 style="font-size:1.1rem">Последние записи</h2>
+          <a href="{% url 'staff_checkin' %}" class="btn btn-sm btn-outline">Check-in</a>
+        </div>
+        {% if recent_bookings %}
+        <div style="display:flex;flex-direction:column;gap:12px">
+          {% for b in recent_bookings %}
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)">
+            <div>
+              <strong>{{ b.user.email }}</strong>
+              <p style="color:var(--text-muted);font-size:.85rem;margin:0">{{ b.session.title|default:b.session.template.title }} · {{ b.booked_at|date:"d.m H:i" }}</p>
+            </div>
+            <span class="tag">{{ b.get_status_display }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted">Нет записей.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

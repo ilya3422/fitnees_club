@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Реферальная программа — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:640px">
+    <h1 class="section-title" style="text-align:center;margin-bottom:24px">Реферальная <span>программа</span></h1>
+    <div class="card" style="padding:32px;margin-bottom:24px;text-align:center">
+      <p style="font-size:1.25rem;font-weight:700;margin-bottom:8px">Приведи друга — получи бонусы!</p>
+      <p class="card-text">Пригласи друга по ссылке и получи баллы лояльности, когда он оформит первый абонемент.</p>
+      {% if user.is_authenticated %}
+        <div style="margin-top:24px">
+          <label class="form-label">Ваша реферальная ссылка</label>
+          <input type="text" class="form-input" value="https://ironpulse.ru/register?ref={{ user.profile.referral_code }}" readonly onclick="this.select()">
+        </div>
+      {% else %}
+        <a href="{% url 'register' %}" class="btn btn-accent" style="margin-top:16px">Зарегистрироваться</a>
+      {% endif %}
+    </div>
+
+    {% if user.is_authenticated %}
+    <h2 style="font-size:1.1rem;margin-bottom:16px">Ваши рефералы</h2>
+    {% if referrals_made %}
+    <div style="display:flex;flex-direction:column;gap:12px">
+      {% for r in referrals_made %}
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <span>{{ r.referred.email }}</span>
+        <span class="tag">+{{ r.bonus_points }} XP</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted">Пока никто не зарегистрировался по вашей ссылке.</p>
+    {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

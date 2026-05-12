@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Планы тренировок — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <h1 class="section-title" style="margin-bottom:32px">Планы <span>тренировок</span></h1>
+    <div class="grid grid-2">
+      {% for plan in plans %}
+      <div class="card" style="padding:24px">
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:8px">{{ plan.name }}</h3>
+        <p class="card-text" style="margin-bottom:16px">{{ plan.description|truncatechars:150|default:"" }}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="color:var(--text-muted);font-size:.85rem">{{ plan.days.count }} дней</span>
+          <span class="tag">{% if plan.is_public %}Публичный{% else %}Персональный{% endif %}</span>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-muted text-center">Планы тренировок пока не добавлены.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

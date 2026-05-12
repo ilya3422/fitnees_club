@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}FAQ — IronPulse{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:800px">
+    <h1 class="section-title" style="margin-bottom:40px">Частые <span>вопросы</span></h1>
+    {% if faqs %}
+    <div style="display:flex;flex-direction:column;gap:16px">
+      {% for item in faqs %}
+      <div class="card" style="padding:24px">
+        <h3 style="font-size:1.1rem;margin-bottom:12px">{{ item.question }}</h3>
+        <p style="color:var(--text-secondary);line-height:1.6">{{ item.answer|linebreaksbr }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted text-center">FAQ пока пуст. Задайте вопрос через форму обратной связи.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

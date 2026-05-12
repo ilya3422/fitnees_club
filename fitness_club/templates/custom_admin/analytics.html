@@ -1,0 +1,86 @@
+{% extends 'custom_admin/base_admin.html' %}
+{% block admin_content %}
+<div class="admin-header">
+  <h1 class="section-title" style="margin:0">Аналитика</h1>
+</div>
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-value">{{ new_signups }}</div>
+    <div class="kpi-label">Новые регистрации за месяц</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value">{{ active_subs }}</div>
+    <div class="kpi-label">Активные абонементы</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value">{{ month_revenue|floatformat:0 }} ₽</div>
+    <div class="kpi-label">Выручка за месяц</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value">{{ churn_rate }}%</div>
+    <div class="kpi-label">Churn rate</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value">{{ average_check|floatformat:0 }} ₽</div>
+    <div class="kpi-label">Средний чек</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value">{{ month_bookings }}</div>
+    <div class="kpi-label">Записи за месяц</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value">{{ attendance_rate }}%</div>
+    <div class="kpi-label">Посещаемость</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value">{{ contact_conversion }}%</div>
+    <div class="kpi-label">Обработка заявок</div>
+  </div>
+</div>
+<div class="card" style="padding:24px;margin-bottom:24px">
+  <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:16px">Пересчёт leaderboard</h3>
+  <form method="post" action="{% url 'custom_admin_leaderboard_recalculate' %}" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    {% csrf_token %}
+    <select name="period" class="form-input" style="max-width:220px">
+      <option value="week">Неделя</option>
+      <option value="month">Месяц</option>
+      <option value="all_time">За всё время</option>
+    </select>
+    <button type="submit" class="btn btn-accent">Пересчитать</button>
+  </form>
+</div>
+<div class="card" style="padding:24px;margin-bottom:24px">
+  <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:16px">Воронка месяца</h3>
+  <table class="admin-table">
+    <tbody>
+      <tr>
+        <td>Новые клиенты</td>
+        <td><strong>{{ new_signups }}</strong></td>
+      </tr>
+      <tr>
+        <td>Записи на занятия</td>
+        <td><strong>{{ month_bookings }}</strong></td>
+      </tr>
+      <tr>
+        <td>Фактические посещения</td>
+        <td><strong>{{ month_attendances }}</strong></td>
+      </tr>
+      <tr>
+        <td>Активные абонементы</td>
+        <td><strong>{{ active_subs }}</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="card" style="padding:24px">
+  <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:16px">Выручка по месяцам</h3>
+  <div style="display:flex;align-items:flex-end;gap:8px;height:160px">
+    {% for r in retention_data %}
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div style="width:100%;background:var(--accent);border-radius:4px;min-height:4px"></div>
+      <span style="font-size:.75rem;color:var(--text-muted)">{{ r.month }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

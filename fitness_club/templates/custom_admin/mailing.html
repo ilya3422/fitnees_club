@@ -1,0 +1,28 @@
+{% extends 'custom_admin/base_admin.html' %}
+{% block admin_content %}
+<div class="admin-header">
+  <h1 class="section-title" style="margin:0">Рассылки</h1>
+</div>
+<div class="card" style="max-width:640px;padding:32px">
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+      <label class="form-label">Сегмент</label>
+      <select name="segment" class="form-input">
+        <option value="all">Все пользователи</option>
+        <option value="staff">Staff</option>
+        <option value="active_subs">С активным абонементом</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Тема</label>
+      <input type="text" name="subject" class="form-input" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Сообщение</label>
+      <textarea name="body" class="form-input" rows="6" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-accent w-full">Отправить рассылку</button>
+  </form>
+</div>
+{% endblock %}

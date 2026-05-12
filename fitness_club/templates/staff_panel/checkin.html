@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Check-in — IronPulse Staff{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <h1 class="section-title" style="margin-bottom:32px">Check-<span>in</span></h1>
+
+    <form method="get" class="card" style="padding:20px;margin-bottom:32px;display:flex;gap:12px">
+      <input type="text" name="q" value="{{ q }}" placeholder="Поиск по email, имени..." class="form-input" style="flex:1">
+      <button type="submit" class="btn btn-accent">Найти</button>
+      <a href="{% url 'staff_checkin' %}" class="btn btn-outline">Сбросить</a>
+    </form>
+
+    {% if bookings %}
+    <h2 style="font-size:1.1rem;margin-bottom:16px">Результаты поиска</h2>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      {% for b in bookings %}
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <strong>{{ b.user.get_full_name|default:b.user.email }}</strong>
+          <p class="card-text" style="margin-bottom:0">{{ b.session.title|default:b.session.template.title }} · {{ b.session.date|date:"d.m" }} {{ b.session.start_at|time:"H:i" }}</p>
+        </div>
+        <a href="{% url 'staff_checkin_do' b.id %}" class="btn btn-accent">Отметить</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+      {% if q %}
+        <p class="text-muted">Записи не найдены.</p>
+      {% else %}
+        <p class="text-muted">Введите имя, email или телефон клиента.</p>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

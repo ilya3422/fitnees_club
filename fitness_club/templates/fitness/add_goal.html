@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Добавить цель — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:480px">
+    <a href="{% url 'goals' %}" style="color:var(--text-muted);font-size:.85rem;margin-bottom:16px;display:inline-block">← Назад</a>
+    <div class="card" style="padding:32px">
+      <h1 class="section-title" style="font-size:1.25rem;margin-bottom:24px">Новая <span>цель</span></h1>
+      <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label class="form-label">Название</label>
+          <input type="text" name="title" class="form-input" required placeholder="Например: Присесть 100 кг">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Описание</label>
+          <textarea name="description" class="form-input" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Целевая дата</label>
+          <input type="date" name="target_date" class="form-input">
+        </div>
+        <button type="submit" class="btn btn-accent w-full">Сохранить</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

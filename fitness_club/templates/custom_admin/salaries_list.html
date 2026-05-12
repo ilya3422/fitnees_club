@@ -1,0 +1,26 @@
+{% extends 'custom_admin/base_admin.html' %}
+{% block admin_content %}
+<div class="admin-header">
+  <h1 class="section-title" style="margin:0">Зарплаты тренеров</h1>
+</div>
+<table class="admin-table">
+  <thead>
+    <tr><th>Тренер</th><th>Период</th><th>Базовая</th><th>Бонус</th><th>Итого</th><th>Часы</th><th>Статус</th></tr>
+  </thead>
+  <tbody>
+    {% for s in salaries %}
+    <tr>
+      <td>{{ s.trainer.full_name }}</td>
+      <td>{{ s.period_start|date:"d.m" }} — {{ s.period_end|date:"d.m.Y" }}</td>
+      <td>{{ s.base_amount|floatformat:0 }} ₽</td>
+      <td>{{ s.bonus|floatformat:0 }} ₽</td>
+      <td style="font-weight:800;color:var(--accent)">{{ s.total|floatformat:0 }} ₽</td>
+      <td>{{ s.total_hours }}ч</td>
+      <td>{% if s.is_paid %}<span class="tag">Оплачено</span>{% else %}<span class="tag">Ожидает</span>{% endif %}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7" class="text-muted text-center">Нет записей</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

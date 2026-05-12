@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Калькулятор калорий — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:480px">
+    <a href="{% url 'measurements' %}" style="color:var(--text-muted);font-size:.85rem;margin-bottom:16px;display:inline-block">← Замеры</a>
+    <div class="card" style="padding:32px">
+      <h1 class="section-title" style="font-size:1.25rem;margin-bottom:24px">Калькулятор <span>калорий</span></h1>
+      <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label class="form-label">Вес, кг</label>
+          <input type="number" name="weight" class="form-input" step="0.1" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Рост, см</label>
+          <input type="number" name="height" class="form-input" step="0.1" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Возраст</label>
+          <input type="number" name="age" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Пол</label>
+          <select name="gender" class="form-input">
+            <option value="male">Мужской</option>
+            <option value="female">Женский</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Активность</label>
+          <select name="activity" class="form-input">
+            <option value="1.2">Минимальная</option>
+            <option value="1.375">Низкая (1-3 раза/нед)</option>
+            <option value="1.55">Средняя (3-5 раз/нед)</option>
+            <option value="1.725">Высокая (6-7 раз/нед)</option>
+            <option value="1.9">Очень высокая</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-accent w-full">Рассчитать</button>
+      </form>
+      {% if result %}
+      <div style="margin-top:24px;padding:20px;border:1px solid var(--border);border-radius:12px;text-align:center">
+        <p style="font-size:2.5rem;font-weight:800;color:var(--accent);margin-bottom:8px">{{ result }}</p>
+        <p style="color:var(--text-muted)">ккал/день</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

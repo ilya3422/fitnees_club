@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Клиенты — IronPulse Staff{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <div class="section-header">
+      <h1 class="section-title">Клиенты <span>CRM</span></h1>
+      <form method="get" style="display:flex;gap:12px">
+        <input type="text" name="q" value="{{ q }}" placeholder="Поиск..." class="form-input" style="width:240px">
+        <button type="submit" class="btn btn-accent">Найти</button>
+      </form>
+    </div>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Имя</th>
+          <th>Дата регистрации</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for client in clients %}
+        <tr>
+          <td>{{ client.email }}</td>
+          <td>{{ client.get_full_name|default:"—" }}</td>
+          <td>{{ client.date_joined|date:"d.m.Y H:i" }}</td>
+          <td><a href="{% url 'staff_client_detail' client.id %}" class="btn btn-sm btn-outline">Профиль</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-muted text-center">Клиенты не найдены.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

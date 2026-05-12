@@ -1,0 +1,33 @@
+﻿
+Uri                       Status
+---                       ------
+/                            200
+/about/                      200
+/trainers/                   200
+/schedule/                   200
+/tariffs/                    200
+/contact/                    200
+/faq/                        200
+/register/                   200
+/services/                   200
+/referral/                   200
+/news/                       200
+/gallery/                    200
+/videos/                     200
+/challenges/                 302
+/leaderboard/                404
+/api/token/                  405
+/api/trainers/               200
+/api/sessions/               200
+/api/leaderboard/            200
+/fitness/workouts/           302
+/fitness/exercises/          200
+/social/                     302
+/messages/                   302
+/staff/                      302
+/admin-panel/                302
+/billing/payment/success/    302
+/accounts/login/             200
+
+
+

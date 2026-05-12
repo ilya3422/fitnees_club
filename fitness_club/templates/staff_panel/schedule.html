@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Расписание — IronPulse Staff{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <div class="section-header">
+      <h1 class="section-title">Управление <span>расписанием</span></h1>
+    </div>
+
+    <h2 style="font-size:1.1rem;margin-bottom:16px">Шаблоны занятий</h2>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:40px">
+      {% for t in templates %}
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <strong>{{ t.title }}</strong>
+          <p class="card-text" style="margin-bottom:0">{{ t.get_weekday_display }} {{ t.start_time|time:"H:i" }} · {{ t.trainer.full_name|default:"—" }} · {{ t.room.name|default:"—" }}</p>
+        </div>
+        <span class="tag">{{ t.capacity }} мест</span>
+      </div>
+      {% empty %}
+      <p class="text-muted">Нет активных шаблонов.</p>
+      {% endfor %}
+    </div>
+
+    <h2 style="font-size:1.1rem;margin-bottom:16px">Занятия</h2>
+    <table class="table">
+      <thead>
+        <tr><th>Дата</th><th>Время</th><th>Занятие</th><th>Тренер</th><th>Статус</th><th>Зал</th></tr>
+      </thead>
+      <tbody>
+        {% for s in sessions %}
+        <tr>
+          <td>{{ s.date|date:"d.m" }}</td>
+          <td>{{ s.start_at|time:"H:i" }}</td>
+          <td><strong>{{ s.title|default:s.template.title }}</strong></td>
+          <td>{{ s.trainer.full_name|default:"—" }}</td>
+          <td><span class="tag">{{ s.get_status_display }}</span></td>
+          <td>{{ s.room.name|default:"—" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-muted text-center">Нет запланированных занятий.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

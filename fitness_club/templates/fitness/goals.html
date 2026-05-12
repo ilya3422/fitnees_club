@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Мои цели — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <div class="section-header">
+      <h1 class="section-title">Мои <span>цели</span></h1>
+      <a href="{% url 'add_goal' %}" class="btn btn-accent">+ Добавить</a>
+    </div>
+    {% if goals %}
+    <div style="display:flex;flex-direction:column;gap:12px">
+      {% for g in goals %}
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <strong>{{ g.title }}</strong>
+          <p class="card-text" style="margin-bottom:0">{{ g.description|default:"" }} {% if g.target_date %}· до {{ g.target_date|date:"d.m.Y" }}{% endif %}</p>
+        </div>
+        <span class="tag {% if g.status == 'completed' %}tag-success{% elif g.status == 'cancelled' %}tag-danger{% endif %}">{{ g.get_status_display }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted">Нет целей.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

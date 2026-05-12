@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Чат — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:720px">
+    <a href="{% url 'messaging:inbox' %}" style="color:var(--text-muted);font-size:.85rem;margin-bottom:16px;display:inline-block">← Назад</a>
+    <h1 class="section-title" style="margin-bottom:24px;font-size:1.25rem">
+      {% for p in conversation.participants.all %}{% if p != user %}{{ p.get_full_name|default:p.email }}{% endif %}{% endfor %}
+    </h1>
+    <div class="card" style="padding:24px;margin-bottom:16px;max-height:500px;overflow-y:auto">
+      {% for msg in messages_list %}
+      <div class="msg-row {% if msg.sender == user %}msg-me{% else %}msg-them{% endif %}">
+        <div class="msg-bubble {% if msg.sender == user %}msg-bubble-me{% else %}msg-bubble-them{% endif %}">
+          <p style="margin:0;font-size:.9rem">{{ msg.text }}</p>
+          <span style="font-size:.7rem;opacity:.6">{{ msg.created_at|time:"H:i" }}{% if msg.sender == user %} · {% if msg.is_read %}прочитано{% else %}отправлено{% endif %}{% endif %}</span>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-muted text-center">Начните переписку</p>
+      {% endfor %}
+    </div>
+    <div id="typing-indicator" style="min-height:20px;color:var(--text-muted);font-size:.85rem;margin-bottom:8px"></div>
+    <div class="card" style="padding:16px">
+      <form method="post" style="display:flex;gap:8px" id="chat-form">
+        {% csrf_token %}
+        <input type="text" id="chat-input" class="form-input" placeholder="Написать сообщение..." required style="flex:1">
+        <button type="submit" class="btn btn-accent">Отправить</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const wsScheme = window.location.protocol === 'https:' ? 'wss' : 'ws';
+  const chatSocket = new WebSocket(wsScheme + '://' + window.location.host + '/ws/chat/' + '{{ conversation.id }}' + '/');
+
+  chatSocket.onmessage = function(e) {
+    const data = JSON.parse(e.data);
+    if (data.type === 'typing') {
+      document.getElementById('typing-indicator').textContent = data.is_typing ? data.user_name + ' печатает...' : '';
+      return;
+    }
+    if (data.type === 'read') {
+      document.querySelectorAll('[data-read-status]').forEach(function(el) { el.textContent = 'прочитано'; });
+      return;
+    }
+    const msgDiv = document.createElement('div');
+    const isMe = data.user_id === '{{ user.id }}';
+    msgDiv.style.marginBottom = '12px';
+    msgDiv.style.textAlign = isMe ? 'right' : 'left';
+    msgDiv.innerHTML = '<div style="display:inline-block;padding:10px 14px;border-radius:12px;background:' + (isMe ? 'var(--accent)' : 'var(--card-bg)') + ';color:' + (isMe ? '#0a0a0a' : 'var(--text)') + ';max-width:70%"><p style="margin:0;font-size:.9rem">' + escapeHtml(data.message) + '</p><span style="font-size:.7rem;opacity:.6">' + new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}) + (isMe ? ' · <span data-read-status>отправлено</span>' : '') + '</span></div>';
+    document.querySelector('.card[style*="max-height:500px"]').appendChild(msgDiv);
+    document.querySelector('.card[style*="max-height:500px"]').scrollTop = document.querySelector('.card[style*="max-height:500px"]').scrollHeight;
+    if (!isMe) {
+      chatSocket.send(JSON.stringify({'type': 'read'}));
+    }
+  };
+
+  let typingTimer;
+  document.getElementById('chat-input').addEventListener('input', function() {
+    chatSocket.send(JSON.stringify({'type': 'typing', 'is_typing': true}));
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(function() {
+      chatSocket.send(JSON.stringify({'type': 'typing', 'is_typing': false}));
+    }, 1000);
+  });
+
+  document.getElementById('chat-form').onsubmit = function(e) {
+    e.preventDefault();
+    const input = document.getElementById('chat-input');
+    if (input.value.trim()) {
+      chatSocket.send(JSON.stringify({'type': 'message', 'message': input.value}));
+      chatSocket.send(JSON.stringify({'type': 'typing', 'is_typing': false}));
+      input.value = '';
+    }
+  };
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+</script>
+{% endblock %}

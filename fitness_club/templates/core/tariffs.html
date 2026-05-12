@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Тарифы — IronPulse{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h1 class="section-title">Наши <span>тарифы</span></h1>
+      <p class="section-subtitle">Выбери подходящий абонемент и начни тренировки</p>
+    </div>
+    {% if tariffs %}
+    <div class="grid grid-3">
+      {% for t in tariffs %}
+      <div class="card" style="position:relative">
+        {% if t.is_popular %}<span class="tag" style="position:absolute;top:16px;right:16px">Популярный</span>{% endif %}
+        <div class="card-title">{{ t.name }}</div>
+        <p class="card-text">{{ t.description|default:"" }}</p>
+        <div style="margin:24px 0">
+          <span style="font-size:2rem;font-weight:800;color:var(--accent)">{{ t.yookassa_price|floatformat:0 }} ₽</span>
+          <span style="color:var(--text-muted)"> / {{ t.duration_months }} мес.</span>
+        </div>
+        <div style="margin-bottom:24px;font-size:.9rem;color:var(--text-secondary)">
+          <p>{% if t.sessions_per_month > 0 %}{{ t.sessions_per_month }} занятий/мес.{% else %}Безлимит{% endif %}</p>
+          <p>{% if t.freeze_days_allowed > 0 %}Заморозка: {{ t.freeze_days_allowed }} дн.{% else %}Без заморозки{% endif %}</p>
+        </div>
+        <a href="{% url 'buy_tariff' t.id %}" class="btn btn-accent w-full">Купить</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted text-center">Тарифы скоро появятся.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

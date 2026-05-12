@@ -1,0 +1,65 @@
+{% extends 'custom_admin/base_admin.html' %}
+{% block admin_content %}
+<h1 class="section-title" style="font-size:1.25rem;margin-bottom:24px">{% if obj %}Редактировать{% else %}Новое{% endif %} занятие</h1>
+<div class="card" style="max-width:640px;padding:32px">
+  <form method="post">
+    {% csrf_token %}
+    {% if not obj %}
+    <div class="form-group">
+      <label class="form-label">Шаблон</label>
+      <select name="template" class="form-input" required>
+        {% for t in templates %}<option value="{{ t.pk }}">{{ t.title }}</option>{% endfor %}
+      </select>
+    </div>
+    {% endif %}
+    <div class="form-group">
+      <label class="form-label">Дата</label>
+      <input type="date" name="date" class="form-input" value="{{ obj.date|default:'' }}" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Начало</label>
+      <input type="time" name="start_at" class="form-input" value="{{ obj.start_at|time:'H:i'|default:'' }}" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Окончание</label>
+      <input type="time" name="end_at" class="form-input" value="{{ obj.end_at|time:'H:i'|default:'' }}" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Вместимость</label>
+      <input type="number" name="capacity" class="form-input" value="{{ obj.capacity|default:20 }}">
+    </div>
+    {% if obj %}
+    <div class="form-group">
+      <label class="form-label">Статус</label>
+      <select name="status" class="form-input">
+        <option value="scheduled" {% if obj.status == 'scheduled' %}selected{% endif %}>Запланировано</option>
+        <option value="completed" {% if obj.status == 'completed' %}selected{% endif %}>Завершено</option>
+        <option value="cancelled" {% if obj.status == 'cancelled' %}selected{% endif %}>Отменено</option>
+      </select>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:24px">
+      <input type="checkbox" name="is_active" {% if obj.is_active %}checked{% endif %}> Активно
+    </label>
+    {% else %}
+    <div class="form-group">
+      <label class="form-label">Тренер</label>
+      <select name="trainer" class="form-input">
+        <option value="">—</option>
+        {% for t in trainers %}<option value="{{ t.pk }}">{{ t.full_name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Зал</label>
+      <select name="room" class="form-input">
+        <option value="">—</option>
+        {% for r in rooms %}<option value="{{ r.pk }}">{{ r.name }}</option>{% endfor %}
+      </select>
+    </div>
+    {% endif %}
+    <div style="display:flex;gap:12px">
+      <a href="{% url 'custom_admin_sessions' %}" class="btn btn-outline">Отмена</a>
+      <button type="submit" class="btn btn-accent">Сохранить</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

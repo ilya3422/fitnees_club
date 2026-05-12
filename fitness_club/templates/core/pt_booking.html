@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Запись на ПТ — {{ trainer.full_name }} — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:480px">
+    <a href="{% url 'trainer_detail' trainer.slug %}" style="color:var(--text-muted);font-size:.85rem;margin-bottom:16px;display:inline-block">← Назад к профилю тренера</a>
+    <div class="card" style="padding:32px">
+      <h1 class="section-title" style="font-size:1.25rem;margin-bottom:24px">Персональная тренировка с <span>{{ trainer.full_name }}</span></h1>
+      <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label class="form-label">Дата</label>
+          <input type="date" name="date" class="form-input" required min="{{ today|date:'Y-m-d' }}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Время</label>
+          <input type="time" name="start_time" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Примечания</label>
+          <textarea name="notes" class="form-input" rows="3" placeholder="Цели тренировки, особенности..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-accent w-full">Отправить заявку</button>
+      </form>
+      <p style="color:var(--text-muted);font-size:.85rem;text-align:center;margin-top:16px">Менеджер свяжется с вами для подтверждения.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

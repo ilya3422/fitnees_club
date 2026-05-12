@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+{% block title %}Личный кабинет — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <h1 class="section-title" style="margin-bottom:32px">Личный <span>кабинет</span></h1>
+
+    <div class="grid grid-3" style="margin-bottom:40px">
+      <div class="card">
+        <div class="card-title">Абонемент</div>
+        {% if active_subscription %}
+          <p style="font-size:1.5rem;font-weight:800;color:var(--accent);margin-bottom:8px">{{ active_subscription.tariff.name }}</p>
+          <p class="card-text">До {{ active_subscription.end_date|date:"d.m.Y" }}</p>
+          <p class="card-text">{% if active_subscription.sessions_total > 0 %}{{ active_subscription.sessions_total|add:active_subscription.sessions_used }} / {{ active_subscription.sessions_total }} занятий{% else %}Безлимит{% endif %}</p>
+        {% else %}
+          <p class="card-text text-muted">Нет активного абонемента</p>
+          <a href="{% url 'tariffs' %}" class="btn btn-accent" style="margin-top:12px">Выбрать тариф</a>
+        {% endif %}
+      </div>
+      <div class="card">
+        <div class="card-title">Уровень</div>
+        <p style="font-size:2rem;font-weight:800;color:var(--accent)">{{ user.profile.level }}</p>
+        <p class="card-text">{{ user.profile.total_xp }} XP</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Уведомления</div>
+        <p style="font-size:1.5rem;font-weight:800;color:var(--accent)">{{ notifications|length }}</p>
+        <p class="card-text">непрочитанных</p>
+      </div>
+    </div>
+
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Предстоящие записи</h2>
+    {% if upcoming_bookings %}
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:40px">
+      {% for b in upcoming_bookings %}
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <strong>{{ b.session.title }}</strong>
+          <p class="card-text" style="margin-bottom:0">{{ b.session.date|date:"d.m.Y" }} {{ b.session.start_at|time:"H:i" }} · {{ b.session.trainer.full_name|default:"—" }}</p>
+        </div>
+        <a href="{% url 'cancel_booking' b.id %}" class="btn btn-sm btn-outline">Отменить</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted" style="margin-bottom:40px">Нет предстоящих записей. <a href="{% url 'schedule' %}">Записаться</a></p>
+    {% endif %}
+
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">История посещений</h2>
+    {% if past_bookings %}
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:40px">
+      {% for b in past_bookings %}
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>{{ b.session.title }}</strong>
+          <p class="card-text" style="margin-bottom:0">{{ b.session.date|date:"d.m.Y" }} {{ b.session.start_at|time:"H:i" }}</p>
+        </div>
+        <span class="tag">{{ b.get_status_display }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted" style="margin-bottom:40px">Нет истории посещений.</p>
+    {% endif %}
+
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Персональные тренировки</h2>
+    {% if pt_bookings %}
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:40px">
+      {% for pt in pt_bookings %}
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>{{ pt.trainer.full_name }}</strong>
+          <p class="card-text" style="margin-bottom:0">{{ pt.date|date:"d.m.Y" }} {{ pt.start_time|time:"H:i" }}</p>
+        </div>
+        <span class="tag">{{ pt.get_status_display }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted" style="margin-bottom:40px">Нет записей на ПТ. <a href="{% url 'trainers' %}">Записаться</a></p>
+    {% endif %}
+
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Доп. услуги</h2>
+    {% if service_bookings %}
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:40px">
+      {% for sb in service_bookings %}
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>{{ sb.service.name }}</strong>
+          <p class="card-text" style="margin-bottom:0">{{ sb.date|date:"d.m.Y" }} {{ sb.start_time|time:"H:i" }}</p>
+        </div>
+        <span class="tag">{{ sb.get_status_display }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted" style="margin-bottom:40px">Нет бронирований доп. услуг. <a href="{% url 'services' %}">Посмотреть услуги</a></p>
+    {% endif %}
+
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Достижения</h2>
+    {% if achievements %}
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px">
+      {% for a in achievements %}
+      <div class="card" style="padding:16px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:2rem">{{ a.achievement.icon|default:"🏆" }}</span>
+        <div>
+          <strong>{{ a.achievement.name }}</strong>
+          <p class="card-text" style="margin-bottom:0;font-size:.85rem">+{{ a.achievement.xp_reward }} XP · {{ a.earned_at|date:"d.m.Y" }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted" style="margin-bottom:40px">Нет достижений. Тренируйтесь и получайте награды!</p>
+    {% endif %}
+
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Тренировочные планы и питание</h2>
+    <div class="grid grid-2" style="margin-bottom:40px">
+      <a href="{% url 'my_workout_plans' %}" class="card" style="padding:24px;text-decoration:none">
+        <div style="font-size:1.1rem;font-weight:800;margin-bottom:8px">Мои планы тренировок</div>
+        <p class="card-text" style="margin:0">Назначенные планы и прогресс выполнения</p>
+      </a>
+      <a href="{% url 'nutrition' %}" class="card" style="padding:24px;text-decoration:none">
+        <div style="font-size:1.1rem;font-weight:800;margin-bottom:8px">Дневник питания</div>
+        <p class="card-text" style="margin:0">Записи питания и планы от тренера</p>
+      </a>
+    </div>
+
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Челленджи и leaderboard</h2>
+    <div class="card" style="padding:24px;margin-bottom:40px">
+      <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px">
+        <div>
+          <p style="font-size:1.5rem;font-weight:800;color:var(--accent);margin-bottom:4px">{{ leaderboard_entry.score|default:0 }}</p>
+          <p class="card-text" style="margin:0">очков в таблице лидеров</p>
+        </div>
+        <a href="{% url 'gamification:leaderboard' %}" class="btn btn-sm btn-outline">Открыть leaderboard</a>
+      </div>
+      {% if challenge_participations %}
+      <div style="display:flex;flex-direction:column;gap:10px">
+        {% for p in challenge_participations %}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <span>{{ p.challenge.title }}</span>
+          <span class="tag">{{ p.progress }} / {{ p.challenge.goal_value }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-muted" style="margin-bottom:0">Вы пока не участвуете в челленджах. <a href="{% url 'gamification:challenges' %}">Выбрать челлендж</a></p>
+      {% endif %}
+    </div>
+
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Социальная активность</h2>
+    <div class="grid grid-3" style="margin-bottom:40px">
+      <a href="{% url 'social:feed' %}" class="card" style="padding:24px;text-decoration:none;text-align:center">
+        <p style="font-size:1.5rem;font-weight:800;color:var(--accent);margin-bottom:4px">{{ social_posts_count }}</p>
+        <p class="card-text" style="margin:0">постов</p>
+      </a>
+      <a href="{% url 'social:feed' %}" class="card" style="padding:24px;text-decoration:none;text-align:center">
+        <p style="font-size:1.5rem;font-weight:800;color:var(--accent);margin-bottom:4px">{{ following_count }}</p>
+        <p class="card-text" style="margin:0">подписок</p>
+      </a>
+      <a href="{% url 'social:groups' %}" class="card" style="padding:24px;text-decoration:none;text-align:center">
+        <p style="font-size:1.5rem;font-weight:800;color:var(--accent);margin-bottom:4px">{{ groups_count }}</p>
+        <p class="card-text" style="margin:0">групп</p>
+      </a>
+    </div>
+
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Настройки уведомлений</h2>
+    <div class="card" style="padding:24px;margin-bottom:40px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+      <div>
+        <p class="card-text" style="margin-bottom:4px">Email: {% if notification_preference.email_enabled %}включён{% else %}выключен{% endif %}</p>
+        <p class="card-text" style="margin:0">Push: {% if notification_preference.push_enabled %}включён{% else %}выключен{% endif %}</p>
+      </div>
+      <a href="{% url 'notification_settings' %}" class="btn btn-sm btn-outline">Настроить</a>
+    </div>
+
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Баллы лояльности</h2>
+    <div class="card" style="padding:24px;margin-bottom:40px">
+      <p style="font-size:1.5rem;font-weight:800;color:var(--accent);margin-bottom:8px">{{ loyalty_points }}</p>
+      <p class="card-text">накоплено баллов</p>
+    </div>
+
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Подарочные сертификаты</h2>
+    {% if gift_certificates %}
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:40px">
+      {% for gc in gift_certificates %}
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>{{ gc.code }}</strong>
+          <p class="card-text" style="margin-bottom:0">{{ gc.amount|floatformat:0 }} ₽ · {{ gc.get_status_display }}</p>
+        </div>
+        <span class="tag">до {{ gc.valid_until|date:"d.m.Y" }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted" style="margin-bottom:40px">Нет активных сертификатов.</p>
+    {% endif %}
+
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Калькуляторы</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:40px">
+      <a href="{% url 'bmi' %}" class="card" style="text-align:center;padding:24px;text-decoration:none">
+        <div style="font-size:1.25rem;font-weight:700;margin-bottom:4px">BMI</div>
+        <p class="card-text" style="margin:0;font-size:.85rem">Индекс массы тела</p>
+      </a>
+      <a href="{% url 'calories' %}" class="card" style="text-align:center;padding:24px;text-decoration:none">
+        <div style="font-size:1.25rem;font-weight:700;margin-bottom:4px">Ккал</div>
+        <p class="card-text" style="margin:0;font-size:.85rem">Суточная норма</p>
+      </a>
+      <a href="{% url 'water' %}" class="card" style="text-align:center;padding:24px;text-decoration:none">
+        <div style="font-size:1.25rem;font-weight:700;margin-bottom:4px">Вода</div>
+        <p class="card-text" style="margin:0;font-size:.85rem">Дневная норма</p>
+      </a>
+    </div>
+
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Реферальная программа</h2>
+    <div class="card" style="padding:24px;margin-bottom:40px">
+      <p class="card-text">Ваш код: <strong style="color:var(--accent)">{{ user.profile.referral_code }}</strong></p>
+      <p style="font-size:.9rem;color:var(--text-muted);margin-top:8px">Приглашайте друзей и получайте бонусы.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

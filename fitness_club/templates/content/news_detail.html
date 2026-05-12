@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:720px">
+    <a href="{% url 'content:news_list' %}" style="color:var(--text-muted);font-size:.85rem;margin-bottom:16px;display:inline-block">← Все новости</a>
+    <div class="card" style="padding:40px">
+      {% if post.image %}
+      <img src="{{ post.image.url }}" alt="{{ post.title }}" style="width:100%;border-radius:12px;margin-bottom:24px">
+      {% endif %}
+      <h1 class="section-title" style="margin-bottom:16px">{{ post.title }}</h1>
+      <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:24px">{{ post.created_at|date:"d.m.Y" }}</p>
+      <div class="card-text" style="line-height:1.7">{{ post.content|linebreaks }}</div>
+    </div>
+  </div>
+</section>
+{% endblock %}

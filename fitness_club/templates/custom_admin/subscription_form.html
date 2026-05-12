@@ -1,0 +1,32 @@
+{% extends 'custom_admin/base_admin.html' %}
+{% block admin_content %}
+<h1 class="section-title" style="font-size:1.25rem;margin-bottom:24px">Редактировать абонемент</h1>
+<div class="card" style="max-width:640px;padding:32px">
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+      <label class="form-label">Дата начала</label>
+      <input type="date" name="start_date" class="form-input" value="{{ obj.start_date|default:'' }}">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Дата окончания</label>
+      <input type="date" name="end_date" class="form-input" value="{{ obj.end_date|default:'' }}">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Всего занятий</label>
+      <input type="number" name="sessions_total" class="form-input" value="{{ obj.sessions_total|default:0 }}">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Использовано</label>
+      <input type="number" name="sessions_used" class="form-input" value="{{ obj.sessions_used|default:0 }}">
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:24px">
+      <input type="checkbox" name="is_active" {% if obj.is_active %}checked{% endif %}> Активен
+    </label>
+    <div style="display:flex;gap:12px">
+      <a href="{% url 'custom_admin_subscriptions' %}" class="btn btn-outline">Отмена</a>
+      <button type="submit" class="btn btn-accent">Сохранить</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

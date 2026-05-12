@@ -1,0 +1,20 @@
+{% extends 'custom_admin/base_admin.html' %}
+{% block admin_content %}
+<div class="admin-header">
+  <h1 class="section-title" style="margin:0">Отчёты</h1>
+  <a href="{% url 'custom_admin_report_generate' %}" class="btn btn-accent btn-sm">+ Создать</a>
+</div>
+<table class="admin-table">
+  <thead><tr><th>Тип</th><th>Название</th><th>Период</th><th>Создан</th></tr></thead>
+  <tbody>
+    {% for r in reports %}
+    <tr>
+      <td>{{ r.report_type|default:"—" }}</td>
+      <td>{{ r.title|default:"—" }}</td>
+      <td>{{ r.period_start|date:"d.m.Y"|default:"—" }} — {{ r.period_end|date:"d.m.Y"|default:"—" }}</td>
+      <td>{{ r.created_at|date:"d.m.Y H:i" }}</td>
+    </tr>
+    {% empty %}<tr><td colspan="4" class="text-muted text-center">Нет отчётов</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

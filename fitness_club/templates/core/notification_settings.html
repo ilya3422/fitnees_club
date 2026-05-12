@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Настройки уведомлений — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container" style="max-width:720px">
+    <h1 class="section-title" style="margin-bottom:32px">Настройки <span>уведомлений</span></h1>
+    <form method="post" class="card" style="display:flex;flex-direction:column;gap:14px">
+      {% csrf_token %}
+      <label><input type="checkbox" name="email_enabled" {% if preference.email_enabled %}checked{% endif %}> Email-уведомления</label>
+      <label><input type="checkbox" name="push_enabled" {% if preference.push_enabled %}checked{% endif %}> Push-уведомления</label>
+      <label><input type="checkbox" name="booking_reminders" {% if preference.booking_reminders %}checked{% endif %}> Напоминания о занятиях</label>
+      <label><input type="checkbox" name="subscription_expiring" {% if preference.subscription_expiring %}checked{% endif %}> Окончание абонемента</label>
+      <label><input type="checkbox" name="marketing" {% if preference.marketing %}checked{% endif %}> Маркетинговые рассылки</label>
+      <label><input type="checkbox" name="messages" {% if preference.messages %}checked{% endif %}> Сообщения</label>
+      <button type="submit" class="btn btn-accent">Сохранить</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

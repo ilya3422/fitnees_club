@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Добавить тренировку — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:480px">
+    <a href="{% url 'workouts' %}" style="color:var(--text-muted);font-size:.85rem;margin-bottom:16px;display:inline-block">← Назад</a>
+    <div class="card" style="padding:32px">
+      <h1 class="section-title" style="font-size:1.25rem;margin-bottom:24px">Добавить <span>тренировку</span></h1>
+      <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label class="form-label">Тип</label>
+          <select name="workout_type" class="form-input">
+            <option value="strength">Силовая</option>
+            <option value="cardio">Кардио</option>
+            <option value="stretching">Растяжка</option>
+            <option value="group">Групповая</option>
+            <option value="personal">Персональная</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Название</label>
+          <input type="text" name="title" class="form-input" placeholder="Например: Спина и бицепс">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Длительность (мин)</label>
+          <input type="number" name="duration_minutes" class="form-input" value="60" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Калории</label>
+          <input type="number" name="calories_burned" class="form-input" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Примечания</label>
+          <textarea name="notes" class="form-input" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-accent w-full">Сохранить</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

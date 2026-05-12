@@ -1,0 +1,41 @@
+﻿
+Uri                         Status
+---                         ------
+/profile/                      302
+/fitness/workouts/             302
+/fitness/goals/                302
+/fitness/measurements/         302
+/fitness/bmi/                  200
+/fitness/calories/             200
+/fitness/water/                200
+/social/                       302
+/messages/                     302
+/challenges/                   302
+/challenges/leaderboard/       302
+/challenges/achievements/      302
+/challenges/competitions/      302
+/staff/                        302
+/staff/clients/                302
+/staff/checkin/                302
+/staff/schedule/               302
+/staff/subscriptions/          302
+/staff/payments/               302
+/admin-panel/                  302
+/admin-panel/users/            302
+/admin-panel/trainers/         302
+/admin-panel/tariffs/          302
+/admin-panel/subscriptions/    302
+/admin-panel/bookings/         302
+/admin-panel/payments/         302
+/admin-panel/sessions/         302
+/admin-panel/services/         302
+/admin-panel/contacts/         302
+/admin-panel/reports/          302
+/admin-panel/inventory/        302
+/admin-panel/salaries/         302
+/admin-panel/analytics/        302
+/admin-panel/mailing/          302
+/admin-panel/staff/            302
+
+
+

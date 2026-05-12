@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Мои тренировки — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <div class="section-header">
+      <h1 class="section-title">Мои <span>тренировки</span></h1>
+      <a href="{% url 'add_workout' %}" class="btn btn-accent">+ Добавить</a>
+    </div>
+    {% if workouts %}
+    <div style="display:flex;flex-direction:column;gap:12px">
+      {% for w in workouts %}
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <strong>{{ w.get_workout_type_display }}</strong>
+          <p class="card-text" style="margin-bottom:0">{{ w.title|default:"" }} · {{ w.duration_minutes }} мин {% if w.calories_burned %}· {{ w.calories_burned }} ккал{% endif %}</p>
+        </div>
+        <span class="tag">{{ w.performed_at|date:"d.m.Y H:i" }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted">Нет записанных тренировок.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

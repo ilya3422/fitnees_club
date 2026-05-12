@@ -1,0 +1,3 @@
+[
+  {"model": "core.trainer", "pk": 1, "fields": {"name": "Анна Петрова", "photo": "trainers/demo.jpg", "specialization": "Yoga", "bio": "Опыт 8 лет"}}
+]

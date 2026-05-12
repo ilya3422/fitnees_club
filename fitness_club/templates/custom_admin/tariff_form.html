@@ -1,0 +1,40 @@
+{% extends 'custom_admin/base_admin.html' %}
+{% block admin_content %}
+<h1 class="section-title" style="font-size:1.25rem;margin-bottom:24px">{% if obj %}Редактировать{% else %}Новый{% endif %} тариф</h1>
+<div class="card" style="max-width:640px;padding:32px">
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+      <label class="form-label">Название</label>
+      <input type="text" name="name" class="form-input" value="{{ obj.name|default:'' }}" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Slug</label>
+      <input type="text" name="slug" class="form-input" value="{{ obj.slug|default:'' }}" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Описание</label>
+      <textarea name="description" class="form-input" rows="3">{{ obj.description|default:'' }}</textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Занятий в месяц</label>
+      <input type="number" name="sessions_per_month" class="form-input" value="{{ obj.sessions_per_month|default:0 }}">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Длительность (мес)</label>
+      <input type="number" name="duration_months" class="form-input" value="{{ obj.duration_months|default:1 }}">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Цена (руб)</label>
+      <input type="number" name="yookassa_price" class="form-input" value="{{ obj.yookassa_price|default:0 }}">
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:24px">
+      <input type="checkbox" name="is_active" {% if obj.is_active %}checked{% endif %}> Активен
+    </label>
+    <div style="display:flex;gap:12px">
+      <a href="{% url 'custom_admin_tariffs' %}" class="btn btn-outline">Отмена</a>
+      <button type="submit" class="btn btn-accent">Сохранить</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

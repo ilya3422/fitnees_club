@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Сообщество — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:720px">
+    <div class="admin-header" style="margin-bottom:32px">
+      <h1 class="section-title" style="margin:0">Лента <span>сообщества</span></h1>
+      <a href="{% url 'social:groups' %}" class="btn btn-accent btn-sm">Группы</a>
+    </div>
+    <div class="card" style="padding:20px;margin-bottom:24px">
+      <form method="post" action="{% url 'social:post_create' %}">
+        {% csrf_token %}
+        <textarea name="content" class="form-input" rows="3" placeholder="Что нового?"></textarea>
+        <div style="text-align:right;margin-top:12px">
+          <button type="submit" class="btn btn-accent">Опубликовать</button>
+        </div>
+      </form>
+    </div>
+    {% for post in posts %}
+    <div class="card" style="padding:24px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700">{{ post.author.first_name|default:post.author.email|slice:":1"|upper }}</div>
+        <div>
+          <strong style="font-size:.95rem">{{ post.author.get_full_name|default:post.author.email }}</strong>
+          <p style="color:var(--text-muted);font-size:.8rem;margin:0">{{ post.created_at|timesince }} назад</p>
+        </div>
+      </div>
+      <p style="margin-bottom:16px">{{ post.content|linebreaks }}</p>
+      <div style="display:flex;gap:12px;color:var(--text-muted);font-size:.85rem">
+        <form method="post" action="{% url 'social:post_react' post.pk %}" style="display:inline">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-sm btn-outline">{{ post.reactions.count }} 🔥</button>
+        </form>
+        <span>{{ post.comments.count }} комментариев</span>
+        <form method="post" action="{% url 'social:post_report' post.pk %}" style="display:flex;gap:6px;align-items:center;margin-left:auto">
+          {% csrf_token %}
+          <input type="text" name="reason" class="form-input" placeholder="Причина жалобы" style="font-size:.8rem;padding:4px 8px;max-width:180px">
+          <button type="submit" class="btn btn-sm btn-outline">Пожаловаться</button>
+        </form>
+      </div>
+      <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:16px">
+        {% for c in post.comments.all %}
+        <div style="margin-bottom:8px">
+          <strong style="font-size:.85rem">{{ c.author.get_full_name|default:c.author.email }}</strong>
+          <span style="font-size:.85rem">{{ c.content }}</span>
+        </div>
+        {% endfor %}
+        <form method="post" action="{% url 'social:post_comment' post.pk %}">
+          {% csrf_token %}
+          <input type="text" name="text" class="form-input" placeholder="Комментарий..." style="font-size:.85rem;padding:6px 12px">
+        </form>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-muted text-center">Пока нет постов. Будьте первым!</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

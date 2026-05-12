@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:420px">
+    <div class="card" style="padding:40px">
+      <h1 class="section-title" style="font-size:1.5rem;margin-bottom:24px;text-align:center">Создать <span>аккаунт</span></h1>
+      <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-error" style="margin-bottom:16px">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="form-group">
+          <label class="form-label">Имя пользователя</label>
+          <input type="text" name="username" class="form-input" required value="{{ form.username.value|default:'' }}">
+          {% if form.username.errors %}<div class="form-error">{{ form.username.errors }}</div>{% endif %}
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-input" required value="{{ form.email.value|default:'' }}">
+          {% if form.email.errors %}<div class="form-error">{{ form.email.errors }}</div>{% endif %}
+        </div>
+        <div class="form-group">
+          <label class="form-label">Пароль</label>
+          <input type="password" name="password1" class="form-input" required>
+          {% if form.password1.errors %}<div class="form-error">{{ form.password1.errors }}</div>{% endif %}
+        </div>
+        <div class="form-group">
+          <label class="form-label">Подтвердите пароль</label>
+          <input type="password" name="password2" class="form-input" required>
+          {% if form.password2.errors %}<div class="form-error">{{ form.password2.errors }}</div>{% endif %}
+        </div>
+        <button type="submit" class="btn btn-accent w-full">Создать аккаунт</button>
+      </form>
+      <p style="text-align:center;margin-top:24px;color:var(--text-muted);font-size:.85rem">Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

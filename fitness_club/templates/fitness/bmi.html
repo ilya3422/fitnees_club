@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}BMI-калькулятор — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:480px">
+    <a href="{% url 'measurements' %}" style="color:var(--text-muted);font-size:.85rem;margin-bottom:16px;display:inline-block">← Замеры</a>
+    <div class="card" style="padding:32px">
+      <h1 class="section-title" style="font-size:1.25rem;margin-bottom:24px">BMI <span>калькулятор</span></h1>
+      <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label class="form-label">Рост, см</label>
+          <input type="number" name="height" class="form-input" step="0.1" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Вес, кг</label>
+          <input type="number" name="weight" class="form-input" step="0.1" required>
+        </div>
+        <button type="submit" class="btn btn-accent w-full">Рассчитать</button>
+      </form>
+      {% if result %}
+      <div style="margin-top:24px;padding:20px;border:1px solid var(--border);border-radius:12px;text-align:center">
+        <p style="font-size:2.5rem;font-weight:800;color:var(--accent);margin-bottom:8px">{{ result.bmi }}</p>
+        <p style="font-weight:600">{{ result.category }}</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

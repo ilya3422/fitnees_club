@@ -1,0 +1,56 @@
+{% extends 'custom_admin/base_admin.html' %}
+{% block admin_content %}
+<div class="admin-header">
+  <h1 class="section-title" style="margin:0">Социальная модерация</h1>
+</div>
+<div class="card" style="padding:24px">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Дата</th>
+        <th>Жалоба</th>
+        <th>Пост</th>
+        <th>Статус</th>
+        <th>Действия</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for report in reports %}
+      <tr>
+        <td>{{ report.created_at|date:"d.m.Y H:i" }}</td>
+        <td>
+          <strong>{{ report.reporter.get_full_name|default:report.reporter.email }}</strong><br>
+          <span style="color:var(--text-muted);font-size:.85rem">{{ report.reason|default:"Без причины" }}</span>
+        </td>
+        <td>
+          <strong>{{ report.post.author.get_full_name|default:report.post.author.email }}</strong><br>
+          <span style="color:var(--text-muted);font-size:.85rem">{{ report.post.content|truncatechars:120 }}</span>
+          {% if report.post.is_hidden %}<br><span style="color:var(--accent);font-size:.8rem">Скрыт</span>{% endif %}
+        </td>
+        <td>{{ report.get_status_display }}</td>
+        <td>
+          <div class="admin-actions">
+            <form method="post" action="{% url 'custom_admin_social_moderation_delete_post' report.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-outline">Скрыть пост</button>
+            </form>
+            <form method="post" action="{% url 'custom_admin_social_moderation_resolve' report.pk %}">
+              {% csrf_token %}
+              <input type="hidden" name="status" value="resolved">
+              <button type="submit" class="btn btn-sm btn-accent">Закрыть</button>
+            </form>
+            <form method="post" action="{% url 'custom_admin_social_moderation_resolve' report.pk %}">
+              {% csrf_token %}
+              <input type="hidden" name="status" value="rejected">
+              <button type="submit" class="btn btn-sm btn-outline">Отклонить</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" style="text-align:center;color:var(--text-muted)">Жалоб пока нет.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

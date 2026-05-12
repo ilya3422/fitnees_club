@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Библиотека упражнений — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <h1 class="section-title" style="margin-bottom:32px">Библиотека <span>упражнений</span></h1>
+    <div class="grid grid-3">
+      {% for ex in exercises %}
+      <a href="{% url 'exercise_detail' ex.slug %}" class="card" style="text-decoration:none;display:block">
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:8px">{{ ex.name }}</h3>
+        <p class="card-text" style="margin-bottom:8px">{{ ex.description|truncatechars:100 }}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          {% for mg in ex.muscle_groups.all %}
+          <span class="tag">{{ mg.name }}</span>
+          {% endfor %}
+          <span class="tag">{{ ex.get_difficulty_display }}</span>
+        </div>
+      </a>
+      {% empty %}
+      <p class="text-muted text-center">Упражнения пока не добавлены.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

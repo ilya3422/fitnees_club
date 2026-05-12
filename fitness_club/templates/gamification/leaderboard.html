@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Leaderboard — IronPulse{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:60px">
+  <div class="container" style="max-width:600px">
+    <div class="admin-header" style="margin-bottom:32px">
+      <h1 class="section-title" style="margin:0">Leaderboard</h1>
+      <a href="{% url 'gamification:challenges' %}" class="btn btn-accent btn-sm">Челленджи</a>
+    </div>
+    <div class="card" style="padding:24px">
+      {% for e in entries %}
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="font-weight:800;font-size:1.1rem;color:var(--accent);width:28px">{{ forloop.counter }}</span>
+          <span style="font-weight:600">{{ e.user.get_full_name|default:e.user.email }}</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent)">{{ e.score }} XP</span>
+      </div>
+      {% empty %}
+      <p class="text-muted text-center">Пока нет записей</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
